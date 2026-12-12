@@ -1,6 +1,6 @@
 """Run the whole experiment:  python run.py
 data/low/NN.png + data/high/NN.png   -> 15 LOL pairs (with reference)
-data/own/*.jpg|png                   -> your own night photos (no reference)
+data/own/*.jpg|png                   -> my own night photos (no reference)
 Outputs go to results/.
 """
 import glob, os
