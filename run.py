@@ -170,7 +170,7 @@ if own:
     for r, p in enumerate(own):
         im = load(p)
         sc = 600 / im.shape[1]
-        im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
+        im = np.clip(cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA), 0.0, 1.0)
         o = {"Input": im, "HE - RGB": ll.eq_rgb(im), "HE - Lab L": ll.eq_lab(im),
              "Gamma 0.5": ll.gamma(im, 0.5), "CLAHE-L 0.02": ll.clahe_lab(im, 0.02)}
         m = ll.dark_mask(im)

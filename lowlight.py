@@ -76,14 +76,14 @@ def gamma(rgb, g):
 def clahe_lab(rgb, clip):
     """CLAHE on the L channel of Lab."""
     lab = color.rgb2lab(rgb)
-    lab[..., 0] = exposure.equalize_adapthist(lab[..., 0] / 100.0, clip_limit=clip) * 100.0
+    lab[..., 0] = exposure.equalize_adapthist(np.clip(lab[..., 0] / 100.0, 0.0, 1.0), clip_limit=clip) * 100.0
     return np.clip(color.lab2rgb(lab), 0, 1)
 
 
 def clahe_hsv(rgb, clip):
     """CLAHE on the V channel of HSV."""
     hsv = color.rgb2hsv(rgb)
-    hsv[..., 2] = exposure.equalize_adapthist(hsv[..., 2], clip_limit=clip)
+    hsv[..., 2] = exposure.equalize_adapthist(np.clip(hsv[..., 2], 0.0, 1.0), clip_limit=clip)
     return np.clip(color.hsv2rgb(hsv), 0, 1)
 
 
