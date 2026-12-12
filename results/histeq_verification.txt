@@ -1,3 +1,0 @@
-Own hist_eq vs cv2.equalizeHist : max |diff| = 0 gray levels (0 = identical)
-Own hist_eq vs skimage equalize_hist: max |diff| = 0 gray levels (same CDF/N convention)
-Distinct output levels, n=64 (MATLAB default) vs n=256 : 30 vs 40 (average)
