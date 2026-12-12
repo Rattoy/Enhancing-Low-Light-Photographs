@@ -1,0 +1,2 @@
+my_histeq vs histeq(I,256): max |diff| = 22 gray levels, mean |diff| = 4.654
+Distinct output levels, n=64 vs n=256 (average over images): 30 vs 40
