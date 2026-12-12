@@ -152,7 +152,15 @@ function v = struct2array_(s, fields)
     v = cellfun(@(f) s.(f), fields);
 end
 function save_fig(fig, path)
-    try, exportgraphics(fig, path, 'Resolution', 100); catch, saveas(fig, path); end
+    path = fullfile(pwd, path);                      % absolute path
+    folder = fileparts(path);
+    if ~exist(folder, 'dir'), mkdir(folder); end
+    try
+        exportgraphics(fig, path, 'Resolution', 100);
+    catch ME
+        warning('exportgraphics failed (%s) - falling back to print', ME.message);
+        print(fig, path, '-dpng', '-r100');
+    end
     close(fig);
 end
 function out = clahe_lab_(rgb, clip)
