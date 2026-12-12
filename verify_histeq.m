@@ -14,4 +14,17 @@ function verify_histeq(lowFiles, outFile)
                    'Distinct output levels, n=64 vs n=256 (average over images): %.0f vs %.0f\n'], mx, avg, lv64, lv256);
     fprintf('%s', txt);
     fid = fopen(outFile, 'w');  fprintf(fid, '%s', txt);  fclose(fid);
+    % visual check on the first image: mine vs built-in
+    g = rgb2gray(imread(lowFiles{1}));
+    mine = my_histeq(g, 256);
+    ref  = histeq(g, 256);
+    fig = figure('Visible', 'off', 'Position', [0 0 1600 380]);
+    tiledlayout(1, 4, 'TileSpacing', 'compact', 'Padding', 'compact');
+    nexttile; imshow(g);    title('Input (gray)');
+    nexttile; imshow(mine); title('my\_histeq');
+    nexttile; imshow(ref);  title('histeq(I,256)');
+    nexttile; imagesc(abs(double(mine) - double(ref))); axis image off; colorbar;
+    title('|difference| (gray levels)');
+    exportgraphics(fig, fullfile(pwd, fileparts(outFile), 'histeq_visual_check.png'), 'Resolution', 100);
+    close(fig);
 end
